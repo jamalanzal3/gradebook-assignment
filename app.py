@@ -1,6 +1,5 @@
 import shlex
 import db_manager
-import mysql.connector
 
 active_class_id = None
 active_class_name = "None"
@@ -193,8 +192,8 @@ def handle_add_assignment(parts):
         return
 
     cursor.execute(
-        "INSERT INTO assignment (name, description, point_value, category_id, class_id) VALUES (%s, %s, %s, %s, %s)",
-        (parts[1], parts[3], int(parts[4]), cat['id'], active_class_id)
+        "INSERT INTO assignment (name, description, point_value, category_id) VALUES (%s, %s, %s, %s)",
+        (parts[1], parts[3], int(parts[4]), cat['id'])
     )
     conn.commit()
     print("Assignment added.")

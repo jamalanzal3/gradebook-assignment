@@ -32,18 +32,13 @@ CREATE TABLE category (
 ) ENGINE=InnoDB;
 
 -- 4. Assignment Table (many assignments per category)
---    class_id is stored here as well so we can enforce the "no duplicate
---    assignment names within a class" constraint at the database level.
 CREATE TABLE assignment (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     name        VARCHAR(100) NOT NULL,
     description TEXT,
     point_value INT          NOT NULL,
     category_id INT          NOT NULL,
-    class_id    INT          NOT NULL,
-    UNIQUE KEY uq_assign_class (name, class_id),
-    CONSTRAINT fk_assign_cat   FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE,
-    CONSTRAINT fk_assign_class FOREIGN KEY (class_id)    REFERENCES class(id)    ON DELETE CASCADE
+    CONSTRAINT fk_assign_cat FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- 5. Enrollment Table (M:M junction between student and class)
