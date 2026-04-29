@@ -361,7 +361,7 @@ def handle_student_grades(parts):
         return
 
     cursor.execute("SELECT SUM(weight) as total_w FROM category WHERE class_id = %s", (active_class_id,))
-    total_w = cursor.fetchone()['total_w'] or 1
+    total_w = float(cursor.fetchone()['total_w'] or 1)
 
     cursor.execute("""
         SELECT c.name as cat, c.weight, a.name as assign_name, a.point_value, g.points
@@ -384,7 +384,7 @@ def handle_student_grades(parts):
     for row in rows:
         cat = row['cat']
         if cat not in categories:
-            categories[cat] = {'weight': row['weight'], 'assignments': []}
+            categories[cat] = {'weight': float(row['weight']), 'assignments': []}
             cat_order.append(cat)
         categories[cat]['assignments'].append(row)
 
